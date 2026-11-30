@@ -1,0 +1,33 @@
+CARA PASANG HALAMAN WEBSITE (AndGames)
+
+1. Ekstrak zip "Halaman_AndGames.zip" ke folder projekmu (folder ASAS AndGames).
+   Kalau ditanya "timpa file?" pilih YA / Replace All.
+   (Isi zip hanya file yang baru atau berubah. Folder vendor, node_modules, dan .env TIDAK ikut.)
+
+2. Di terminal VS Code (di folder projek), jalankan berurutan:
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   npm run dev
+
+   - migrate:fresh --seed  : membuat ulang tabel + data contoh (After The Bell, kategori, 2 akun)
+   - storage:link          : supaya gambar yang diunggah admin bisa tampil
+   - npm run dev           : biarkan tetap jalan (supaya tampilan gelap-kuning muncul)
+
+3. Buka terminal kedua, jalankan:
+   php artisan serve
+   lalu buka http://127.0.0.1:8000
+
+4. Akun uji (sesuai seeder-mu):
+   Admin : admin@andgames.test / admin12345
+   User  : user@andgames.test  / user12345
+
+5. Kalau mau cek otomatis:
+   php artisan test
+
+HALAMAN YANG ADA
+   /                 Beranda
+   /katalog          Katalog + pencarian + filter kategori
+   /produk/{id}      Detail produk (galeri, tombol itch.io / GitHub)
+   /login, /register Login dan Registrasi (dipisah)
+   /admin/produk     Kelola produk (tambah, ubah, hapus, unggah sampul & galeri)  [admin]
+   /admin/kategori   Kelola kategori                                                 [admin]
