@@ -28,6 +28,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        // Tandai supaya layar berikutnya menampilkan sambutan
+        session(['sambutan' => 'masuk']);
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

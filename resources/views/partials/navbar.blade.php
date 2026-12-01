@@ -1,35 +1,33 @@
-<nav x-data="{ buka: false }" class="bg-latar border-b border-garis sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-8">
-            <a href="{{ route('beranda') }}" class="text-aksen font-bold text-xl">{{ config('app.name') }}</a>
+@php
+    $admin = auth()->check() && auth()->user()->isAdmin();
+    $tautan = $admin
+        ? [['Produk', route('admin.produk.index'), ['admin.produk.*', 'admin.galeri.*', 'admin.kategori.*']], ['Pelaporan', route('admin.laporan'), ['admin.laporan']]]
+        : [['Beranda', route('beranda'), ['beranda']], ['Katalog', route('katalog'), ['katalog', 'produk.detail']]];
+    $aksiCari = $admin ? route('admin.produk.index') : route('katalog');
+    $teksCari = $admin ? 'Cari produk...' : 'Cari game favoritmu...';
+@endphp
+<nav data-navbar x-data="{ buka: false }" class="bg-latar border-b border-garis sticky top-0 z-30">
+    <div class="max-w-[1360px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
+        <a href="{{ route('beranda') }}" class="text-aksen font-bold text-lg">{{ config('app.name') }}</a>
 
-            <div class="hidden md:flex items-center gap-6 text-sm">
-                <a href="{{ route('beranda') }}" class="{{ request()->routeIs('beranda') ? 'text-aksen' : 'text-gray-300 hover:text-white' }}">Beranda</a>
-                <a href="{{ route('katalog') }}" class="{{ request()->routeIs('katalog', 'produk.detail') ? 'text-aksen' : 'text-gray-300 hover:text-white' }}">Katalog</a>
-                @auth
-                    @if (auth()->user()->isAdmin())
-                        <a href="{{ route('admin.produk.index') }}" class="{{ request()->routeIs('admin.produk.*', 'admin.galeri.*') ? 'text-aksen' : 'text-gray-300 hover:text-white' }}">Kelola Produk</a>
-                        <a href="{{ route('admin.kategori.index') }}" class="{{ request()->routeIs('admin.kategori.*') ? 'text-aksen' : 'text-gray-300 hover:text-white' }}">Kategori</a>
-                    @endif
-                @endauth
-            </div>
+        <div class="hidden md:flex flex-1 items-center justify-center gap-20 text-xs">
+            @foreach ($tautan as [$label, $url, $rute])
+                <a href="{{ $url }}" class="{{ request()->routeIs(...$rute) ? 'text-aksen' : 'text-white hover:text-aksen' }}">{{ $label }}</a>
+            @endforeach
         </div>
 
-        <div class="hidden md:flex items-center gap-3">
-            <form action="{{ route('katalog') }}" method="GET">
-                <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari game favoritmu..."
-                       class="w-56 bg-kartu border border-garis rounded-lg text-sm text-gray-200 placeholder-gray-500 py-1.5 focus:border-aksen focus:ring-aksen">
+        <div class="hidden md:flex items-center gap-4">
+            <form action="{{ $aksiCari }}" method="GET">
+                <input type="text" name="cari" value="{{ request('cari') }}" placeholder="{{ $teksCari }}"
+                       class="w-56 bg-latar border border-garis rounded-md text-xs text-gray-200 placeholder-gray-500 py-1.5 focus:border-aksen focus:ring-aksen">
             </form>
-
             @auth
-                <span class="text-sm text-gray-400">{{ auth()->user()->nama }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="bg-aksen text-black text-sm font-semibold px-4 py-1.5 rounded-md hover:brightness-110">Keluar</button>
+                    <button type="submit" class="bg-aksen text-black text-xs font-semibold px-4 py-2 rounded-md hover:brightness-110">Keluar</button>
                 </form>
             @else
-                <a href="{{ route('register') }}" class="text-sm text-gray-300 hover:text-white">Daftar</a>
-                <a href="{{ route('login') }}" class="bg-aksen text-black text-sm font-semibold px-4 py-1.5 rounded-md hover:brightness-110">Login</a>
+                <a href="{{ route('login') }}" class="bg-aksen text-black text-xs font-semibold px-4 py-2 rounded-md hover:brightness-110">Login</a>
             @endauth
         </div>
 
@@ -38,20 +36,16 @@
         </button>
     </div>
 
-    <div x-show="buka" x-cloak class="md:hidden border-t border-garis px-4 py-3 space-y-3 text-sm">
-        <form action="{{ route('katalog') }}" method="GET">
-            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari game favoritmu..."
-                   class="w-full bg-kartu border border-garis rounded-lg text-sm text-gray-200 placeholder-gray-500 focus:border-aksen focus:ring-aksen">
+    <div x-show="buka" x-cloak class="md:hidden border-t border-garis px-6 py-3 space-y-3 text-sm">
+        <form action="{{ $aksiCari }}" method="GET">
+            <input type="text" name="cari" value="{{ request('cari') }}" placeholder="{{ $teksCari }}" class="w-full bg-latar border border-garis rounded-md text-sm text-gray-200 placeholder-gray-500 focus:border-aksen focus:ring-aksen">
         </form>
-        <a href="{{ route('beranda') }}" class="block text-gray-300">Beranda</a>
-        <a href="{{ route('katalog') }}" class="block text-gray-300">Katalog</a>
+        @foreach ($tautan as [$label, $url])
+            <a href="{{ $url }}" class="block text-gray-300">{{ $label }}</a>
+        @endforeach
         @auth
-            @if (auth()->user()->isAdmin())
-                <a href="{{ route('admin.produk.index') }}" class="block text-gray-300">Kelola Produk</a>
-                <a href="{{ route('admin.kategori.index') }}" class="block text-gray-300">Kategori</a>
-            @endif
             <form method="POST" action="{{ route('logout') }}">@csrf
-                <button class="bg-aksen text-black font-semibold px-4 py-1.5 rounded-md">Keluar ({{ auth()->user()->nama }})</button>
+                <button class="bg-aksen text-black font-semibold px-4 py-1.5 rounded-md">Keluar</button>
             </form>
         @else
             <a href="{{ route('login') }}" class="block text-aksen font-semibold">Login</a>

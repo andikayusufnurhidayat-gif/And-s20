@@ -1,0 +1,186 @@
+/* ===== Keadaan awal elemen yang dianimasikan =====
+   Hanya berlaku kalau JavaScript aktif (kelas "js" di <html>). */
+.js [data-reveal],
+.js [data-kartu],
+.js [data-pecah-kata],
+.js [data-toast] {
+    opacity: 0;
+}
+
+/* ===== Lenis (scroll halus) ===== */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ===== Latar hidup ===== */
+.orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    will-change: transform;
+}
+.orb-kuning {
+    top: -10%; left: -8%;
+    width: 38rem; height: 38rem;
+    background: radial-gradient(circle, rgba(245, 184, 0, 0.16), transparent 65%);
+}
+.orb-merah {
+    bottom: -15%; right: -10%;
+    width: 42rem; height: 42rem;
+    background: radial-gradient(circle, rgba(200, 40, 60, 0.12), transparent 65%);
+}
+.pola-titik {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+
+/* Cahaya yang mengikuti kursor (hanya di perangkat dengan mouse) */
+.kursor-cahaya {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: -10;
+    width: 460px; height: 460px;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(245, 184, 0, 0.10), transparent 65%);
+}
+
+/* Garis progres scroll di paling atas */
+.progres-scroll {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, #f5b800, #ffd95a);
+    pointer-events: none;
+}
+
+/* ===== Kilau yang mengikuti kursor di dalam kartu ===== */
+.kilau-kartu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(245, 184, 0, 0.16), transparent 60%);
+}
+.kilau-kartu:hover::before { opacity: 1; }
+
+/* ===== Kategori berjalan ===== */
+.marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-isi {
+    display: flex;
+    width: max-content;
+    gap: 0.75rem;
+    padding-right: 0.75rem;
+    animation: gulir 40s linear infinite;
+}
+.marquee:hover .marquee-isi { animation-play-state: paused; }
+@keyframes gulir { to { transform: translateX(-50%); } }
+
+/* ===== Baris tabel admin ===== */
+tbody[data-baris] tr { transition: background-color 0.2s ease; }
+tbody[data-baris] tr:hover { background-color: rgba(245, 184, 0, 0.05); }
+
+/* Pengguna yang meminta gerakan dikurangi */
+@media (prefers-reduced-motion: reduce) {
+    .marquee-isi { animation: none; }
+}
+
+/* ===== Border kuning yang berputar mengelilingi kartu ===== */
+@property --sudut {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+.border-putar { position: relative; }
+.border-putar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1.5px;
+    pointer-events: none;
+    background: conic-gradient(from var(--sudut), transparent 0 55%, rgba(245, 184, 0, 0.9) 80%, #ffe07a 90%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: putar-sudut 6s linear infinite;
+}
+@keyframes putar-sudut { to { --sudut: 360deg; } }
+
+/* ===== Tekstur butiran film ===== */
+.grain {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ===== Teks besar bergeser saat scroll ===== */
+.teks-besar {
+    white-space: nowrap;
+    width: max-content;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(245, 184, 0, 0.4);
+}
+.teks-besar-isi {
+    -webkit-text-stroke: 0;
+    background: linear-gradient(90deg, rgba(245, 184, 0, 0.55), rgba(245, 184, 0, 0.05));
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* ===== Kilap yang menyapu tombol kuning saat di-hover ===== */
+a.bg-aksen, button.bg-aksen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+a.bg-aksen::after, button.bg-aksen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+}
+a.bg-aksen:hover::after, button.bg-aksen:hover::after { transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+    .border-putar::after { animation: none; }
+}
+
+/* ===== Gambar utama di latar hero: tepinya memudar ke latar blur ===== */
+@media (min-width: 768px) {
+    .latar-utama {
+        -webkit-mask-image:
+            linear-gradient(to right, transparent 0, #000 20%, #000 92%, transparent 100%),
+            linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+            linear-gradient(to right, transparent 0, #000 20%, #000 92%, transparent 100%),
+            linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+        mask-composite: intersect;
+    }
+}

@@ -29,6 +29,12 @@ class User extends Authenticatable
         return $this->hasMany(Produk::class, 'pengguna_id');
     }
 
+    /** Nama yang ditampilkan di layar: semua akun admin tampil sebagai "Admin". */
+    public function namaTampil(): string
+    {
+        return $this->isAdmin() ? 'Admin' : $this->nama;
+    }
+
     public function isAdmin(): bool
     {
         return $this->peran === 'admin';

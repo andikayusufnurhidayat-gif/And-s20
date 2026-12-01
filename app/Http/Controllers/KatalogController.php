@@ -8,11 +8,13 @@ use Illuminate\Http\Request;
 
 class KatalogController extends Controller
 {
-    // Katalog + pencarian + filter kategori
+    // Katalog + pencarian + filter kategori/platform
     public function index(Request $request)
     {
         $cari = trim((string) $request->query('cari', ''));
         $kategoriId = $request->query('kategori');
+        $platform = $request->query('platform');
+        $status = $request->query('status'); // rilis | segera
 
         $produk = Produk::with('kategori')
             ->when($cari !== '', function ($q) use ($cari) {
@@ -23,15 +25,22 @@ class KatalogController extends Controller
                 });
             })
             ->when($kategoriId, fn ($q) => $q->where('kategori_id', $kategoriId))
+            ->when($platform, fn ($q) => $q->where('platform', $platform))
+            ->when($status === 'rilis', fn ($q) => $q->where('status', 'rilis'))
+            ->when($status === 'segera', fn ($q) => $q->where('status', '!=', 'rilis'))
             ->latest()
             ->paginate(9)
             ->withQueryString();
 
         return view('katalog.index', [
             'produk' => $produk,
-            'kategori' => Kategori::orderBy('nama')->get(),
+            'kategori' => Kategori::withCount('produk')->orderBy('nama')->get(),
+            'platformList' => Produk::whereNotNull('platform')->distinct()->orderBy('platform')->pluck('platform'),
+            'totalGame' => Produk::count(),
             'cari' => $cari,
             'kategoriId' => $kategoriId,
+            'platform' => $platform,
+            'status' => $status,
         ]);
     }
 

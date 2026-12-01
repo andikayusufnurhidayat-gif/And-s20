@@ -3,3 +3,14 @@
 @tailwind utilities;
 
 [x-cloak] { display: none !important; }
+
+/* ===== Tampilan mengikuti desain Figma: datar, gelap, tanpa hiasan latar ===== */
+body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+.orb, .pola-titik, .grain, .kursor-cahaya, .progres-scroll, [data-kunang] { display: none !important; }
+a.bg-aksen::after, button.bg-aksen::after { display: none !important; }
+
+@media print {
+    nav, footer, .tanpa-cetak { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .laporan, .laporan * { background: transparent !important; color: #000 !important; border-color: #ccc !important; }
+}

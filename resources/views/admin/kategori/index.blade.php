@@ -6,6 +6,8 @@
     <h1 class="text-3xl font-bold text-white">Kelola Kategori</h1>
     <p class="text-sm text-gray-400 mt-1">Kelompokkan game agar mudah dicari.</p>
 
+    @include('partials.statistik')
+
     <form method="POST" action="{{ route('admin.kategori.store') }}" class="mt-6 bg-kartu border border-garis rounded-xl p-6 grid gap-4 sm:grid-cols-3">
         @csrf
         <div>
@@ -30,7 +32,7 @@
                     <th class="px-4 py-3 font-medium text-right">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-garis">
+            <tbody data-baris class="divide-y divide-garis">
                 @forelse ($kategori as $k)
                     <tr>
                         <td class="px-4 py-3 text-white">{{ $k->nama }}</td>

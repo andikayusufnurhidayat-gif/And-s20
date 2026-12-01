@@ -7,14 +7,22 @@ use App\Http\Requests\Admin\ProdukRequest;
 use App\Models\GaleriProduk;
 use App\Models\Kategori;
 use App\Models\Produk;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class ProdukController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $cari = trim((string) $request->query('cari', ''));
+
         return view('admin.produk.index', [
-            'produk' => Produk::with('kategori')->latest()->paginate(10),
+            'cari' => $cari,
+            'produk' => Produk::with('kategori')
+                ->when($cari !== '', fn ($q) => $q->whereRaw('LOWER(judul) LIKE ?', ['%'.mb_strtolower($cari).'%']))
+                ->latest()
+                ->paginate(10)
+                ->withQueryString(),
         ]);
     }
 

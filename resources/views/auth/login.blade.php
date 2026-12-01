@@ -22,10 +22,13 @@
                     <x-input-error :messages="$errors->get('password')" class="mt-2" />
                 </div>
 
-                <label for="remember_me" class="inline-flex items-center gap-2 text-sm text-gray-400">
-                    <input id="remember_me" type="checkbox" name="remember" class="rounded bg-latar border-garis text-aksen focus:ring-aksen">
-                    Ingat saya
-                </label>
+                <div class="flex items-center justify-between">
+                    <label for="remember_me" class="inline-flex items-center gap-2 text-sm text-gray-400">
+                        <input id="remember_me" type="checkbox" name="remember" class="rounded bg-latar border-garis text-aksen focus:ring-aksen">
+                        Ingat saya
+                    </label>
+                    <a href="{{ route('password.request') }}" class="text-sm text-aksen hover:underline">Lupa kata sandi?</a>
+                </div>
 
                 <x-primary-button class="w-full">Masuk</x-primary-button>
             </form>

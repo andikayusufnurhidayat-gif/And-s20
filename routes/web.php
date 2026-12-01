@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\KatalogController;
@@ -22,6 +23,7 @@ Route::get('/dashboard', function () {
 // Halaman admin
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('produk', ProdukController::class)->except('show')->parameters(['produk' => 'produk']);
+    Route::get('laporan', [LaporanController::class, 'index'])->name('laporan');
     Route::delete('galeri/{galeri}', [ProdukController::class, 'hapusGaleri'])->name('galeri.hapus');
     Route::resource('kategori', KategoriController::class)->except(['show', 'create'])->parameters(['kategori' => 'kategori']);
 });

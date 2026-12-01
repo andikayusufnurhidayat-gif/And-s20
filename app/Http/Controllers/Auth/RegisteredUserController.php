@@ -47,6 +47,8 @@ class RegisteredUserController extends Controller
 
     Auth::login($user);
 
+    session(['sambutan' => 'baru']);
+
     return redirect(route('dashboard', absolute: false));
 }
 }
